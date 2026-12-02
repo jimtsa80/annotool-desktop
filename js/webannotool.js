@@ -1036,7 +1036,7 @@ activeCluster = "",
     });
     autosaveTimer = setInterval(function() {
         storeAnnotationImg();
-        localStorage.allAnnotations = JSON.stringify(allAnnotations)
+        try { localStorage.allAnnotations = JSON.stringify(allAnnotations) } catch (eQuota) {}
 		// alert("saved")
     }, autosaveInterval)
 }
@@ -1925,7 +1925,7 @@ function createPolygon(a, b) {		// pasted preset
     });
     d.on("down", function(a) {
         d.on("up", function(a) {
-            checkPolyCoords(f) ? removePolygon(polygon) : (brd.removeObject(brd.infobox), brd.initInfobox(), brd.updateInfobox(f.ancestors[Object.keys(f.ancestors)[3]]), c.setAttribute({
+            checkPolyCoords(f) ? removePolygon(f) : (brd.removeObject(brd.infobox), brd.initInfobox(), brd.updateInfobox(f.ancestors[Object.keys(f.ancestors)[3]]), c.setAttribute({
                 size: 8
             }))
         })

@@ -127,7 +127,7 @@ function showAnnos() {
 	document.getElementById("showannos").blur();
     storeAnnotationImg();
     var a = JSON.stringify(allAnnotations);
-    localStorage.allAnnotations = a;
+    try { localStorage.allAnnotations = a; } catch (eQuota) {}
 	if ( $('table#allAnnos').html()!=="" ) { 
 		$('table#allAnnos').DataTable().destroy(); 
 	}

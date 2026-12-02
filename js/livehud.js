@@ -275,18 +275,28 @@
 		return out;
 	}
 
+	// In-memory copy of the selected views, keyed by project. localStorage is only
+	// a best-effort mirror: when its quota is full the selection must still work.
+	var viewMemory = {};
+
 	function viewsForProject() {
-		var all = loadJson(VIEW_KEY);
-		var list = all[projectKey()];
-		return Array.isArray(list) ? list : [];
+		var pk = projectKey();
+		if (!Object.prototype.hasOwnProperty.call(viewMemory, pk)) {
+			var stored = loadJson(VIEW_KEY)[pk];
+			viewMemory[pk] = Array.isArray(stored) ? stored.slice() : [];
+		}
+		return viewMemory[pk].slice();
 	}
 
 	function setViews(list) {
-		var all = loadJson(VIEW_KEY);
 		var pk = projectKey();
-		if (!list || !list.length) delete all[pk];
-		else all[pk] = list;
-		try { localStorage.setItem(VIEW_KEY, JSON.stringify(all)); }
+		viewMemory[pk] = (list && list.length) ? list.slice() : [];
+		try {
+			var all = loadJson(VIEW_KEY);
+			if (!viewMemory[pk].length) delete all[pk];
+			else all[pk] = viewMemory[pk].slice();
+			localStorage.setItem(VIEW_KEY, JSON.stringify(all));
+		}
 		catch (e) {}
 	}
 
@@ -1038,7 +1048,8 @@
 			if (this.checked && at < 0) list.push(row._comboKey);
 			if (!this.checked && at >= 0) list.splice(at, 1);
 			setViews(list);
-			refresh();
+			try { refresh(); }
+			catch (err) { if (window.console) console.error(err); }
 			followView();
 		});
 		$(document).on("click", function (e) {
