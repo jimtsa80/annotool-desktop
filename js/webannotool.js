@@ -616,7 +616,7 @@ function carryStickyBoxes(fromName) {
 			group: ann.group || "",
 			brand: ann.brand || "",
 			tpoint: tpointText(ann.tpoint),
-			hits: ann.hits,
+			hits: 1,
 			timestamp: now
 		};
 		made.push(poly);
@@ -1993,7 +1993,7 @@ function createPreset(x) {
 			d.annotation.group = e.group;
 			d.annotation.brand = e.brand;
 			d.annotation.tpoint = e.tpoint;
-			d.annotation.hits = e.hits;
+			d.annotation.hits = 1;
 			a.push(d)
 			new Noty({ type: 'success', theme: 'mint', layout: 'bottomRight',  text: 'η μνήμη αποθηκεύτηκε στο <b>: '+x+'</b>',  progressBar: false, timeout: 1000 }).show()
 		}
@@ -2059,7 +2059,7 @@ function storeD(a) {
 			d.annotation.group = e.group;
 			d.annotation.brand = e.brand;
 			d.annotation.tpoint = e.tpoint;
-			d.annotation.hits = e.hits;
+			d.annotation.hits = 1;
 			x.push(d)
     }
 	
@@ -2081,7 +2081,7 @@ function pastePreset(a) {
         e.annotation.group = d.group;
         e.annotation.brand = d.brand;
         e.annotation.tpoint = tpointText(d.tpoint);
-        e.annotation.hits = d.hits;
+        e.annotation.hits = 1;
         e.annotation.timestamp = new Date().toISOString();
 
 		highlighted.push(brd, e);
@@ -2106,7 +2106,7 @@ function pasteLastPreset(a) {
 		e.annotation.group = d.group;
         e.annotation.brand = d.brand;
         e.annotation.tpoint = tpointText(d.tpoint);
-        e.annotation.hits = d.hits;
+        e.annotation.hits = 1;
         e.annotation.timestamp = new Date().toISOString();
         made.push(e);
     }

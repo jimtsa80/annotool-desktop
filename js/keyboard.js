@@ -309,7 +309,7 @@ $(window).bind('mousewheel', function(e){
 						a[e].annotation.group = curconn.split("__")[0];
 						a[e].annotation.brand = curconn.split("__")[1];
 						a[e].annotation.tpoint = c;
-						a[e].annotation.hits = parseInt(d, 10);
+						a[e].annotation.hits = 1;
 						if (wasEmpty) nullAnnoFlag--;
 					}
 				}
@@ -330,7 +330,7 @@ $(window).bind('mousewheel', function(e){
 						a[e].annotation.group = b.split("__")[0];
 						a[e].annotation.brand = b.split("__")[1];
 						a[e].annotation.tpoint = c;
-						a[e].annotation.hits = parseInt(d, 10);
+						a[e].annotation.hits = 1;
 						if (wasEmpty) nullAnnoFlag--;
 					}
 				}
