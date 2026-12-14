@@ -247,7 +247,7 @@
 	function showChip() {
 		var el = chip();
 		if (!el || !pending) return;
-		el.textContent = pending.brand + " · " + pending.tpoint + " · " + pending.hits + " hits · άλλαξε hits, Enter";
+		el.textContent = pending.brand + " · " + pending.tpoint + " · Enter";
 		el.className = "on";
 		showHits(pending.hits);
 		placeChip();
@@ -540,11 +540,6 @@
 			if (quick.tpoint) {
 				var row = document.createElement("div");
 				row.className = "qp-hits";
-				row.appendChild(qpButton("−", { "data-act": "hit", "data-dir": "-1" }, "qp-mini"));
-				var num = document.createElement("span");
-				num.textContent = quick.hits + " hits";
-				row.appendChild(num);
-				row.appendChild(qpButton("+", { "data-act": "hit", "data-dir": "1" }, "qp-mini"));
 				row.appendChild(qpButton("Enter", { "data-act": "ok" }, "qp-ok"));
 				el.appendChild(row);
 			}
@@ -607,7 +602,7 @@
 		poly.annotation.group = quick.group;
 		poly.annotation.brand = quick.brand;
 		poly.annotation.tpoint = quick.tpoint;
-		poly.annotation.hits = quick.hits || 1;
+		poly.annotation.hits = 1;
 		var hitsBox = document.getElementById("hits");
 		if (hitsBox) hitsBox.value = String(poly.annotation.hits);
 		if (!poly.annotation.timestamp) poly.annotation.timestamp = new Date().toISOString();
@@ -697,7 +692,7 @@
 		poly.annotation.group = pending.group;
 		poly.annotation.brand = pending.brand;
 		poly.annotation.tpoint = pending.tpoint;
-		poly.annotation.hits = chosenHits(pending.hits);
+		poly.annotation.hits = 1;
 		showHits(poly.annotation.hits);
 		if (!poly.annotation.timestamp) poly.annotation.timestamp = new Date().toISOString();
 		if (wasEmpty && typeof nullAnnoFlag !== "undefined") nullAnnoFlag--;

@@ -111,6 +111,7 @@ if (workspaceInput) workspaceInput.addEventListener("change", function(a) {
     document.getElementById("workspace-css").setAttribute("href", b)
 });
 $( "#hits" ).change(function(a) {
+    return;	// hits selector removed: hits are always 1
     a = highlighted;
     var b = resolveBrandConn(),   c = resolveTpoint(),   d = $("#hits").val();
     if ("" == d) return alert("Please select again the hits number."), document.getElementById("hits").selectedIndex = -1, !1;
@@ -777,7 +778,7 @@ activeCluster = "",
 				this.infobox.rendNode.style.backgroundColor = "red", 
 				this.infobox.rendNode.style.padding = "2px") : 
 				(
-					a = a + " :: " + b + " :: " + d, 
+					a = a + " :: " + b, 
 					// a = group + " :: " + a + " :: " + b + " :: " + d, 
 					this.infobox.setText('<span style="color:black;font-size:14px;">' + a + "</span>"), 
 					this.infobox.rendNode.style.backgroundColor = "#eee", 

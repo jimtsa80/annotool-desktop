@@ -236,7 +236,7 @@ $(document).mousemove(function(event) {
 	
 $(window).bind('mousewheel', function(e){
 	if (window.presetGrab) return;
-	if (window.AnnoSuggest && AnnoSuggest.liveHits && AnnoSuggest.liveHits() &&
+	if (false && window.AnnoSuggest && AnnoSuggest.liveHits && AnnoSuggest.liveHits() &&
 		$('#box').position().left < currentMousePos.x &&
 		currentMousePos.x < $('#box').position().left + $('#box').width() &&
 		currentMousePos.y > $('#box').position().top &&
@@ -254,9 +254,9 @@ $(window).bind('mousewheel', function(e){
 		&& currentMousePos.y < $('#box').position().top + $('#box').height()
 		&& !e.ctrlKey
 	) {
-		//HITS
+		//HITS (removed: hits are always 1)
 		e.preventDefault();
-		if ( isKeyPressed(e)==0 ) {
+		if ( false && isKeyPressed(e)==0 ) {
 			if (e.originalEvent.wheelDelta > 0 && document.getElementById("hits").value < 15) {
 				a = highlighted;
 				var b = typeof resolveBrandConn === "function" ? resolveBrandConn() : $("#brands ul li.brand.selected").attr('id'),
@@ -302,7 +302,7 @@ $(window).bind('mousewheel', function(e){
 					cIndex = $("#tpoints .selected").index(),
 					c = tpointText($("#tpoints ul li").eq(cIndex+1)),
 					d = document.getElementById("hits").value;
-				if ("" == d) return alert("Please select again the hits number."), document.getElementById("hits").selectedIndex = -1, !1;
+				// hits selector removed: no hits check needed
 				if ("" != curconn && "" != c) {
 					for ( var e = 0, g = a.length; e < g; e++ ){ 
 						var wasEmpty = !a[e].annotation.brand || !a[e].annotation.tpoint;
@@ -323,7 +323,7 @@ $(window).bind('mousewheel', function(e){
 					cIndex = $("#tpoints .selected").index(),
 					c = tpointText($("#tpoints ul li").eq(cIndex-1)),
 					d = document.getElementById("hits").value;
-				if ("" == d) return alert("Please select again the hits number."), document.getElementById("hits").selectedIndex = -1, !1;
+				// hits selector removed: no hits check needed
 				if ("" != b && "" != c) {
 					for ( e = 0; e < a.length; e++ ){ 
 						var wasEmpty = !a[e].annotation.brand || !a[e].annotation.tpoint;
